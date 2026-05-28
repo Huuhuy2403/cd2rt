@@ -219,7 +219,8 @@ class _HomeUpdatesSection extends StatelessWidget {
                             crossAxisCount: cross,
                             crossAxisSpacing: 20,
                             mainAxisSpacing: 20,
-                            mainAxisExtent: cross == 3 ? 128 : (cross == 2 ? 132 : 128),
+                            // Padding 24 + poster 100 + chữ (badge + 2 dòng tên + meta + sao) — đủ dư cho web / text scale nhẹ
+                            mainAxisExtent: cross == 3 ? 136 : (cross == 2 ? 140 : 132),
                           ),
                           itemCount: entries.length,
                           itemBuilder: (context, i) => _NewUpdateTile(
@@ -277,9 +278,10 @@ class _NewUpdateTile extends StatelessWidget {
                 ],
               ),
               padding: const EdgeInsets.all(12),
-              child: Row(
-                children: [
-                  ClipRRect(
+              child: LayoutBuilder(
+                builder: (context, box) {
+                  final innerH = box.maxHeight.isFinite ? box.maxHeight : 104.0;
+                  final poster = ClipRRect(
                     borderRadius: BorderRadius.circular(12),
                     child: SizedBox(
                       width: 100,
@@ -298,51 +300,70 @@ class _NewUpdateTile extends StatelessWidget {
                               ),
                             ),
                     ),
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
+                  );
+                  return SizedBox(
+                    height: innerH,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                          decoration: BoxDecoration(
-                            color: AppTheme.primaryContainer.withValues(alpha: 0.2),
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: Text(
-                            entry.badge.toUpperCase(),
-                            style: AppTheme.labelSm().copyWith(
-                              color: AppTheme.primary,
-                              fontSize: 10,
-                              letterSpacing: 0.8,
-                            ),
+                        SizedBox(
+                          width: 100,
+                          child: Align(
+                            alignment: Alignment.topLeft,
+                            child: poster,
                           ),
                         ),
-                        const SizedBox(height: 6),
-                        Text(
-                          item.name,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15, height: 1.2),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          entry.metaLine,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 13, color: Colors.grey.shade700),
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          '★ ${entry.ratingLine}',
-                          style: TextStyle(fontSize: 13, color: Colors.grey.shade800, fontWeight: FontWeight.w600),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                decoration: BoxDecoration(
+                                  color: AppTheme.primaryContainer.withValues(alpha: 0.2),
+                                  borderRadius: BorderRadius.circular(4),
+                                ),
+                                child: Text(
+                                  entry.badge.toUpperCase(),
+                                  style: AppTheme.labelSm().copyWith(
+                                    color: AppTheme.primary,
+                                    fontSize: 10,
+                                    letterSpacing: 0.8,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Expanded(
+                                child: Align(
+                                  alignment: Alignment.topLeft,
+                                  child: Text(
+                                    item.name,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15, height: 1.2),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                entry.metaLine,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(fontSize: 13, color: Colors.grey.shade700),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                '★ ${entry.ratingLine}',
+                                style: TextStyle(fontSize: 13, color: Colors.grey.shade800, fontWeight: FontWeight.w600),
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),
-                  ),
-                ],
+                  );
+                },
               ),
             ),
           ),

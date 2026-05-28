@@ -31,7 +31,8 @@ class VsmovActorCredit {
           name = (nested['name'] ?? nested['title'] ?? nested['full_name'] ?? '').toString().trim();
         }
       }
-      final role = e['character']?.toString() ??
+      final role = e['nameInMovie']?.toString() ??
+          e['character']?.toString() ??
           e['role']?.toString() ??
           e['cast']?.toString() ??
           e['as_character']?.toString() ??
@@ -40,6 +41,8 @@ class VsmovActorCredit {
           e['character_name']?.toString() ??
           e['as']?.toString();
       final url = e['avatar_url']?.toString() ??
+          e['path']?.toString() ??
+          e['duong_dan_anh']?.toString() ??
           e['thumb_url']?.toString() ??
           e['image']?.toString() ??
           e['photo']?.toString() ??
